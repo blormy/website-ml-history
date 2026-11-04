@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="От первых перцептронов 1950-х годов до современных нейросетей">
+  <title>История ML — Как машины научились учиться</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header__container">
+      <a href="index.html" class="site-logo" title="На главную">
+        <div class="site-logo__icon" aria-hidden="true">
+          <span class="logo-neuron">
+            <span class="logo-neuron__lines"></span>
+            <span class="logo-neuron__in-nodes"></span>
+            <span class="logo-neuron__out-node"></span>
+          </span>
+        </div>
+        <span class="site-logo__title">История <span>ML</span></span>
+      </a>
+
+      <button class="header__burger" id="burgerBtn" aria-label="Открыть навигацию" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="historyDropdownToggle">
+              История ML <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="pages/stage-1.html" class="dropdown-menu__link">1. Зарождение
+                  (1950–1960-е)</a></li>
+              <li class="dropdown-menu__item"><a href="pages/stage-2.html" class="dropdown-menu__link">2. Зимы ИИ
+                  (1970–1980-е)</a></li>
+              <li class="dropdown-menu__item"><a href="pages/stage-3.html" class="dropdown-menu__link">3. Статистика и
+                  Deep Blue (1990–2000-е)</a></li>
+              <li class="dropdown-menu__item"><a href="pages/stage-4.html" class="dropdown-menu__link">4. Глубокое
+                  обучение (2010–2016)</a></li>
+              <li class="dropdown-menu__item"><a href="pages/stage-5.html" class="dropdown-menu__link">5. Трансформеры и
+                  LLM (2017 — н.в.)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item"><a href="pages/persons.html" class="nav__link">Личности ML</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="tasksDropdownToggle">
+              Задания <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="pages/task-1.html" class="dropdown-menu__link">Задание 1: Рисунок
+                  на CSS</a></li>
+              <li class="dropdown-menu__item"><a href="pages/task-2.html" class="dropdown-menu__link">Задание 2:
+                  Flexbox-интерактив</a></li>
+              <li class="dropdown-menu__item"><a href="pages/task-3.html" class="dropdown-menu__link">Задание 3:
+                  Интерактивный DOM-тест</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+
+      <section class="hero">
+        <h1 class="hero__title">Как компьютеры научились думать на примерах, а не по инструкциям</h1>
+        <p class="hero__lead" style="margin-bottom: 0;">
+          В классическом программировании разработчик вручную описывает жесткую систему правил и условий: входные данные
+          преобразуются в результат по детерминированному алгоритму. Однако этот подход оказывается бессилен в задачах
+          восприятия — невозможно составить исчерпывающий перечень условий if-else, чтобы распознать цифру «8»,
+          написанную сотнями разных почерков, или отфильтровать спам, непрерывно меняющий формулировки. Машинное
+          обучение (Machine Learning) меняет парадигму: вместо ручного кодирования логики система получает тысячи
+          оцифрованных примеров и самостоятельно находит разделяющие закономерности, оптимизируя параметры
+          математической модели.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Ключевые этапы развития ML</h2>
+
+        <div class="timeline-grid">
+
+          <article class="timeline-card">
+            <div class="timeline-card__header">
+              <span class="timeline-card__year">1950–1960-е</span>
+              <span class="timeline-card__phase">Этап 1</span>
+            </div>
+            <h3 class="timeline-card__title">Зарождение перцептрона и первые модели</h3>
+            <div class="timeline-card__image">
+              <img src="images/ibm704.jpg" alt="Компьютер IBM 704" loading="lazy">
+            </div>
+            <p class="timeline-card__desc">
+              Алан Тьюринг формулирует базовые критерии разумности машин. В 1957 году Фрэнк Розенблатт конструирует Mark
+              I Perceptron — первую аппаратную реализацию искусственного нейрона, а Артур Сэмюэл вводит в научный обиход
+              термин «Machine Learning».
+            </p>
+            <div class="timeline-card__footer">
+              <a href="pages/stage-1.html" class="timeline-card__link">Читать подробнее об этапе 1 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-card__header">
+              <span class="timeline-card__year">1970–1980-е</span>
+              <span class="timeline-card__phase">Этап 2</span>
+            </div>
+            <h3 class="timeline-card__title">Крушение первых иллюзий и зимы ИИ</h3>
+            <div class="timeline-card__image">
+              <img src="images/minsky.jpg" alt="Марвин Минский" loading="lazy">
+            </div>
+            <p class="timeline-card__desc">
+              После волны завышенных ожиданий выяснилось, что однослойный перцептрон не способен решить задачу XOR.
+              Публикация книги Минского и Пейперта, а также доклад Лайтхилла привели к заморозке финансирования и
+              наступлению первых «зим» искусственного интеллекта.
+            </p>
+            <div class="timeline-card__footer">
+              <a href="pages/stage-2.html" class="timeline-card__link">Читать подробнее об этапе 2 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-card__header">
+              <span class="timeline-card__year">1990–2000-е</span>
+              <span class="timeline-card__phase">Этап 3</span>
+            </div>
+            <h3 class="timeline-card__title">Математическая статистика и победа Deep Blue</h3>
+            <div class="timeline-card__image">
+              <img src="images/deep_blue.jpg" alt="Суперкомпьютер IBM Deep Blue" loading="lazy">
+            </div>
+            <p class="timeline-card__desc">
+              Смещение фокуса к строгой прикладной математике: метод опорных векторов (SVM) Владимира Вапника,
+              статистические спам-фильтры и сверточная сеть LeNet-5 Яна Лекуна. В 1997 году суперкомпьютер Deep Blue
+              обыгрывает Гарри Каспарова.
+            </p>
+            <div class="timeline-card__footer">
+              <a href="pages/stage-3.html" class="timeline-card__link">Читать подробнее об этапе 3 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-card__header">
+              <span class="timeline-card__year">2010–2016</span>
+              <span class="timeline-card__phase">Этап 4</span>
+            </div>
+            <h3 class="timeline-card__title">Прорыв глубокого обучения от ImageNet к AlphaGo</h3>
+            <div class="timeline-card__image">
+              <img src="images/deep_learning.jpg" alt="Схема слоев глубокой нейронной сети" loading="lazy">
+            </div>
+            <p class="timeline-card__desc">
+              Создание датасета ImageNet профессором Фэй-Фэй Ли и применение GPU позволили сверточной сети AlexNet
+              совершить прорыв в компьютерном зрении. В 2016 году программа AlphaGo обыгрывает Ли Седоля в
+              стратегическую игру го.
+            </p>
+            <div class="timeline-card__footer">
+              <a href="pages/stage-4.html" class="timeline-card__link">Читать подробнее об этапе 4 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-card__header">
+              <span class="timeline-card__year">2017–н.в.</span>
+              <span class="timeline-card__phase">Этап 5</span>
+            </div>
+            <h3 class="timeline-card__title">Архитектура Transformer и большие языковые модели</h3>
+            <div class="timeline-card__image">
+              <img src="images/datacenter.jpg" alt="Серверные стойки вычислений ИИ" loading="lazy">
+            </div>
+            <p class="timeline-card__desc">
+              Публикация архитектуры Transformer открыла возможность эффективного параллельного обучения на массивах
+              текстов. Развитие семейств GPT, открытых весов LLaMA и рассуждающих моделей привело к формированию
+              современных агентных систем.
+            </p>
+            <div class="timeline-card__footer">
+              <a href="pages/stage-5.html" class="timeline-card__link">Читать подробнее об этапе 5 &rarr;</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4 class="footer__col-title">О проекте</h4>
+          <p>Учебный проект по истории машинного обучения в рамках курса «Верстка и прототипирование сайтов».</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Этапы истории ML</h4>
+          <ul class="footer__links">
+            <li><a href="pages/stage-1.html">1. Зарождение (1950–1960-е)</a></li>
+            <li><a href="pages/stage-2.html">2. Зимы ИИ (1970–1980-е)</a></li>
+            <li><a href="pages/stage-3.html">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+            <li><a href="pages/stage-4.html">4. Глубокое обучение (2010–2016)</a></li>
+            <li><a href="pages/stage-5.html">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Задания</h4>
+          <ul class="footer__links">
+            <li><a href="pages/task-1.html">Задание 1: Рисунок на CSS</a></li>
+            <li><a href="pages/task-2.html">Задание 2: Flexbox-интерактив</a></li>
+            <li><a href="pages/task-3.html">Задание 3: Интерактивный DOM-тест</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Навигация</h4>
+          <ul class="footer__links">
+            <li><a href="index.html">Главная страница</a></li>
+            <li><a href="pages/persons.html">Личности ML</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

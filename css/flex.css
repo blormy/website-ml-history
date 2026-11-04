@@ -1,0 +1,693 @@
+:root {
+    --roll-size: 200px;
+    --roll-border-color: #ffffff;
+    --roll-text-color: #000000;
+    --roll-font: Arial, sans-serif;
+}
+
+.flex-roll {
+    width: var(--roll-size);
+    height: var(--roll-size);
+    float: left;
+    margin: 25px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    border: 10px solid var(--roll-border-color);
+
+    -webkit-box-shadow: 5px 5px 5px #111111;
+    -moz-box-shadow: 5px 5px 5px #111111;
+    box-shadow: 5px 5px 5px #111111;
+
+    background: #142a78;
+    background: -webkit-linear-gradient(top, #0e226d 0%, #2f54b6 28%, #ffffff 58%, #9fe78d 82%, #5ee041 100%);
+    background: -moz-linear-gradient(top, #0e226d 0%, #2f54b6 28%, #ffffff 58%, #9fe78d 82%, #5ee041 100%);
+    background: -o-linear-gradient(top, #0e226d 0%, #2f54b6 28%, #ffffff 58%, #9fe78d 82%, #5ee041 100%);
+    background: linear-gradient(to bottom, #0e226d 0%, #2f54b6 28%, #ffffff 58%, #9fe78d 82%, #5ee041 100%);
+
+    -webkit-transition: box-shadow 0.3s ease;
+    -moz-transition: box-shadow 0.3s ease;
+    -o-transition: box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease;
+}
+
+.flex-roll:hover {
+    -webkit-box-shadow: 6px 6px 10px rgba(0, 0, 0, 0.45);
+    -moz-box-shadow: 6px 6px 10px rgba(0, 0, 0, 0.45);
+    box-shadow: 6px 6px 10px rgba(0, 0, 0, 0.45);
+}
+
+.flex-roll:active {
+    -webkit-animation: flex-roll-shake 0.24s infinite ease-in-out;
+    -moz-animation: flex-roll-shake 0.24s infinite ease-in-out;
+    -o-animation: flex-roll-shake 0.24s infinite ease-in-out;
+    animation: flex-roll-shake 0.24s infinite ease-in-out;
+}
+
+@-webkit-keyframes flex-roll-shake {
+    0%, 100% {
+        -webkit-transform: translateX(0);
+        transform: translateX(0);
+    }
+    25% {
+        -webkit-transform: translateX(-1.5px);
+        transform: translateX(-1.5px);
+    }
+    75% {
+        -webkit-transform: translateX(1.5px);
+        transform: translateX(1.5px);
+    }
+}
+
+@-moz-keyframes flex-roll-shake {
+    0%, 100% {
+        -moz-transform: translateX(0);
+        transform: translateX(0);
+    }
+    25% {
+        -moz-transform: translateX(-1.5px);
+        transform: translateX(-1.5px);
+    }
+    75% {
+        -moz-transform: translateX(1.5px);
+        transform: translateX(1.5px);
+    }
+}
+
+@-o-keyframes flex-roll-shake {
+    0%, 100% {
+        -o-transform: translateX(0);
+        transform: translateX(0);
+    }
+    25% {
+        -o-transform: translateX(-1.5px);
+        transform: translateX(-1.5px);
+    }
+    75% {
+        -o-transform: translateX(1.5px);
+        transform: translateX(1.5px);
+    }
+}
+
+@keyframes flex-roll-shake {
+    0%, 100% {
+        -webkit-transform: translateX(0);
+        -moz-transform: translateX(0);
+        -ms-transform: translateX(0);
+        -o-transform: translateX(0);
+        transform: translateX(0);
+    }
+    25% {
+        -webkit-transform: translateX(-1.5px);
+        -moz-transform: translateX(-1.5px);
+        -ms-transform: translateX(-1.5px);
+        -o-transform: translateX(-1.5px);
+        transform: translateX(-1.5px);
+    }
+    75% {
+        -webkit-transform: translateX(1.5px);
+        -moz-transform: translateX(1.5px);
+        -ms-transform: translateX(1.5px);
+        -o-transform: translateX(1.5px);
+        transform: translateX(1.5px);
+    }
+}
+
+.flex-roll__stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    -webkit-transition: opacity 0.35s ease, visibility 0.35s ease;
+    -moz-transition: opacity 0.35s ease, visibility 0.35s ease;
+    -o-transition: opacity 0.35s ease, visibility 0.35s ease;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.flex-roll__stage--static {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+
+    -webkit-flex-wrap: nowrap;
+    -ms-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+
+    -webkit-align-items: flex-end;
+    -ms-flex-align: end;
+    align-items: flex-end;
+
+    padding-bottom: 8px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+.flex-roll__dancer {
+    -webkit-transform-origin: bottom center;
+    -moz-transform-origin: bottom center;
+    -ms-transform-origin: bottom center;
+    -o-transform-origin: bottom center;
+    transform-origin: bottom center;
+}
+
+.flex-roll__dancer--musk {
+    order: 1;
+    -webkit-order: 1;
+    -ms-flex-order: 1;
+
+    flex-grow: 0;
+    -webkit-flex-grow: 0;
+
+    flex-shrink: 0;
+    -webkit-flex-shrink: 0;
+
+    flex-basis: auto;
+    -webkit-flex-basis: auto;
+
+    flex: 0 0 auto;
+    -webkit-flex: 0 0 auto;
+
+    height: 124px;
+
+    -webkit-animation: musk-sway 1.3s ease-in-out infinite alternate;
+    -moz-animation: musk-sway 1.3s ease-in-out infinite alternate;
+    -o-animation: musk-sway 1.3s ease-in-out infinite alternate;
+    animation: musk-sway 1.3s ease-in-out infinite alternate;
+}
+
+.flex-roll__dancer--rocket {
+    order: 2;
+    -webkit-order: 2;
+    -ms-flex-order: 2;
+
+    flex-grow: 0;
+    -webkit-flex-grow: 0;
+
+    flex-shrink: 0;
+    -webkit-flex-shrink: 0;
+
+    flex-basis: auto;
+    -webkit-flex-basis: auto;
+
+    flex: 0 0 auto;
+    -webkit-flex: 0 0 auto;
+
+    height: 122px;
+    margin-left: 2px;
+
+    -webkit-animation: rocket-sway 1.1s ease-in-out infinite alternate;
+    -moz-animation: rocket-sway 1.1s ease-in-out infinite alternate;
+    -o-animation: rocket-sway 1.1s ease-in-out infinite alternate;
+    animation: rocket-sway 1.1s ease-in-out infinite alternate;
+}
+
+.flex-roll__dancer img,
+.flex-roll__dancer-img {
+    height: 100%;
+    width: auto;
+    display: block;
+    pointer-events: none;
+}
+
+@-webkit-keyframes musk-sway {
+    0% {
+        -webkit-transform: rotate(-6deg) translateY(0);
+        transform: rotate(-6deg) translateY(0);
+    }
+    100% {
+        -webkit-transform: rotate(6deg) translateY(-4px);
+        transform: rotate(6deg) translateY(-4px);
+    }
+}
+
+@-moz-keyframes musk-sway {
+    0% {
+        -moz-transform: rotate(-6deg) translateY(0);
+        transform: rotate(-6deg) translateY(0);
+    }
+    100% {
+        -moz-transform: rotate(6deg) translateY(-4px);
+        transform: rotate(6deg) translateY(-4px);
+    }
+}
+
+@-o-keyframes musk-sway {
+    0% {
+        -o-transform: rotate(-6deg) translateY(0);
+        transform: rotate(-6deg) translateY(0);
+    }
+    100% {
+        -o-transform: rotate(6deg) translateY(-4px);
+        transform: rotate(6deg) translateY(-4px);
+    }
+}
+
+@keyframes musk-sway {
+    0% {
+        -webkit-transform: rotate(-6deg) translateY(0);
+        -moz-transform: rotate(-6deg) translateY(0);
+        -ms-transform: rotate(-6deg) translateY(0);
+        -o-transform: rotate(-6deg) translateY(0);
+        transform: rotate(-6deg) translateY(0);
+    }
+    100% {
+        -webkit-transform: rotate(6deg) translateY(-4px);
+        -moz-transform: rotate(6deg) translateY(-4px);
+        -ms-transform: rotate(6deg) translateY(-4px);
+        -o-transform: rotate(6deg) translateY(-4px);
+        transform: rotate(6deg) translateY(-4px);
+    }
+}
+
+@-webkit-keyframes rocket-sway {
+    0% {
+        -webkit-transform: translateY(0) rotate(5deg);
+        transform: translateY(0) rotate(5deg);
+    }
+    100% {
+        -webkit-transform: translateY(-7px) rotate(-4deg);
+        transform: translateY(-7px) rotate(-4deg);
+    }
+}
+
+@-moz-keyframes rocket-sway {
+    0% {
+        -moz-transform: translateY(0) rotate(5deg);
+        transform: translateY(0) rotate(5deg);
+    }
+    100% {
+        -moz-transform: translateY(-7px) rotate(-4deg);
+        transform: translateY(-7px) rotate(-4deg);
+    }
+}
+
+@-o-keyframes rocket-sway {
+    0% {
+        -o-transform: translateY(0) rotate(5deg);
+        transform: translateY(0) rotate(5deg);
+    }
+    100% {
+        -o-transform: translateY(-7px) rotate(-4deg);
+        transform: translateY(-7px) rotate(-4deg);
+    }
+}
+
+@keyframes rocket-sway {
+    0% {
+        -webkit-transform: translateY(0) rotate(5deg);
+        -moz-transform: translateY(0) rotate(5deg);
+        -ms-transform: translateY(0) rotate(5deg);
+        -o-transform: translateY(0) rotate(5deg);
+        transform: translateY(0) rotate(5deg);
+    }
+    100% {
+        -webkit-transform: translateY(-7px) rotate(-4deg);
+        -moz-transform: translateY(-7px) rotate(-4deg);
+        -ms-transform: translateY(-7px) rotate(-4deg);
+        -o-transform: translateY(-7px) rotate(-4deg);
+        transform: translateY(-7px) rotate(-4deg);
+    }
+}
+
+.flex-roll__stage--hover {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+
+    -webkit-flex-wrap: nowrap;
+    -ms-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+
+    -webkit-justify-content: flex-end;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
+
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+
+    padding-bottom: 6px;
+    z-index: 2;
+}
+
+.flex-roll__tired-musk {
+    order: 1;
+    -webkit-order: 1;
+    -ms-flex-order: 1;
+
+    flex-grow: 0;
+    -webkit-flex-grow: 0;
+
+    flex-shrink: 0;
+    -webkit-flex-shrink: 0;
+
+    flex-basis: auto;
+    -webkit-flex-basis: auto;
+
+    flex: 0 0 auto;
+    -webkit-flex: 0 0 auto;
+
+    height: 108px;
+    margin-bottom: 2px;
+}
+
+.flex-roll__tired-musk img,
+.flex-roll__tired-img {
+    height: 100%;
+    width: auto;
+    display: block;
+    pointer-events: none;
+}
+
+.flex-roll__caption--hover {
+    order: 2;
+    -webkit-order: 2;
+    -ms-flex-order: 2;
+
+    flex-grow: 0;
+    -webkit-flex-grow: 0;
+
+    flex-shrink: 0;
+    -webkit-flex-shrink: 0;
+
+    flex-basis: auto;
+    -webkit-flex-basis: auto;
+
+    flex: 0 0 auto;
+    -webkit-flex: 0 0 auto;
+
+    font-family: var(--roll-font);
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--roll-text-color);
+    text-align: center;
+}
+
+.flex-roll__rocket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: auto;
+    display: block;
+    cursor: pointer;
+    z-index: 10;
+    pointer-events: auto;
+
+    offset-path: path("M 72,78 C 88,62 118,65 135,88 C 148,110 144,145 125,168 C 105,185 55,185 30,158 C 16,130 18,88 45,62 C 75,34 135,32 170,52 C 185,60 198,72 210,85");
+    -webkit-offset-path: path("M 72,78 C 88,62 118,65 135,88 C 148,110 144,145 125,168 C 105,185 55,185 30,158 C 16,130 18,88 45,62 C 75,34 135,32 170,52 C 185,60 198,72 210,85");
+
+    offset-rotate: auto 45deg;
+    -webkit-offset-rotate: auto 45deg;
+
+    offset-distance: 0%;
+    -webkit-offset-distance: 0%;
+
+    -webkit-animation: rocket-spiral 2.6s linear infinite;
+    -moz-animation: rocket-spiral 2.6s linear infinite;
+    -o-animation: rocket-spiral 2.6s linear infinite;
+    animation: rocket-spiral 2.6s linear infinite;
+
+    -webkit-animation-play-state: paused;
+    -moz-animation-play-state: paused;
+    -o-animation-play-state: paused;
+    animation-play-state: paused;
+}
+
+.flex-roll__rocket:hover {
+    -webkit-animation-play-state: running;
+    -moz-animation-play-state: running;
+    -o-animation-play-state: running;
+    animation-play-state: running;
+}
+
+@-webkit-keyframes rocket-spiral {
+    0% {
+        -webkit-offset-distance: 0%;
+        offset-distance: 0%;
+    }
+    100% {
+        -webkit-offset-distance: 100%;
+        offset-distance: 100%;
+    }
+}
+
+@-moz-keyframes rocket-spiral {
+    0% {
+        offset-distance: 0%;
+    }
+    100% {
+        offset-distance: 100%;
+    }
+}
+
+@-o-keyframes rocket-spiral {
+    0% {
+        offset-distance: 0%;
+    }
+    100% {
+        offset-distance: 100%;
+    }
+}
+
+@keyframes rocket-spiral {
+    0% {
+        -webkit-offset-distance: 0%;
+        offset-distance: 0%;
+    }
+    100% {
+        -webkit-offset-distance: 100%;
+        offset-distance: 100%;
+    }
+}
+
+.flex-roll__stage--active {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+
+    -webkit-flex-wrap: nowrap;
+    -ms-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+
+    padding: 6px 4px 6px 8px;
+    z-index: 3;
+}
+
+.flex-roll__caption--active {
+    order: 1;
+    -webkit-order: 1;
+    -ms-flex-order: 1;
+
+    flex-grow: 0;
+    -webkit-flex-grow: 0;
+
+    flex-shrink: 0;
+    -webkit-flex-shrink: 0;
+
+    flex-basis: auto;
+    -webkit-flex-basis: auto;
+
+    flex: 0 0 auto;
+    -webkit-flex: 0 0 auto;
+
+    font-family: var(--roll-font);
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--roll-text-color);
+    text-align: center;
+    white-space: nowrap;
+    margin-left: 2px;
+
+    writing-mode: vertical-rl;
+    -webkit-writing-mode: vertical-rl;
+    -ms-writing-mode: tb-rl;
+
+    -webkit-transform: rotate(180deg);
+    -moz-transform: rotate(180deg);
+    -ms-transform: rotate(180deg);
+    -o-transform: rotate(180deg);
+    transform: rotate(180deg);
+
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.flex-roll__finger-musk {
+    order: 2;
+    -webkit-order: 2;
+    -ms-flex-order: 2;
+
+    flex-grow: 0;
+    -webkit-flex-grow: 0;
+
+    flex-shrink: 0;
+    -webkit-flex-shrink: 0;
+
+    flex-basis: 148px;
+    -webkit-flex-basis: 148px;
+
+    flex: 0 0 148px;
+    -webkit-flex: 0 0 148px;
+
+    position: relative;
+    width: 148px;
+    height: 140px;
+    margin-right: -4px;
+}
+
+.flex-roll__finger-body {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.flex-roll__finger-hand {
+    position: absolute;
+    left: 0;
+    top: 48%;
+    width: 30%;
+    height: auto;
+    display: block;
+
+    -webkit-transform-origin: 82% 90%;
+    -moz-transform-origin: 82% 90%;
+    -ms-transform-origin: 82% 90%;
+    -o-transform-origin: 82% 90%;
+    transform-origin: 82% 90%;
+
+    -webkit-animation: finger-waggle 0.45s ease-in-out infinite alternate;
+    -moz-animation: finger-waggle 0.45s ease-in-out infinite alternate;
+    -o-animation: finger-waggle 0.45s ease-in-out infinite alternate;
+    animation: finger-waggle 0.45s ease-in-out infinite alternate;
+}
+
+@-webkit-keyframes finger-waggle {
+    0% {
+        -webkit-transform: rotate(5deg);
+        transform: rotate(5deg);
+    }
+    100% {
+        -webkit-transform: rotate(-24deg);
+        transform: rotate(-24deg);
+    }
+}
+
+@-moz-keyframes finger-waggle {
+    0% {
+        -moz-transform: rotate(5deg);
+        transform: rotate(5deg);
+    }
+    100% {
+        -moz-transform: rotate(-24deg);
+        transform: rotate(-24deg);
+    }
+}
+
+@-o-keyframes finger-waggle {
+    0% {
+        -o-transform: rotate(5deg);
+        transform: rotate(5deg);
+    }
+    100% {
+        -o-transform: rotate(-24deg);
+        transform: rotate(-24deg);
+    }
+}
+
+@keyframes finger-waggle {
+    0% {
+        -webkit-transform: rotate(5deg);
+        -moz-transform: rotate(5deg);
+        -ms-transform: rotate(5deg);
+        -o-transform: rotate(5deg);
+        transform: rotate(5deg);
+    }
+    100% {
+        -webkit-transform: rotate(-24deg);
+        -moz-transform: rotate(-24deg);
+        -ms-transform: rotate(-24deg);
+        -o-transform: rotate(-24deg);
+        transform: rotate(-24deg);
+    }
+}
+
+.flex-roll:hover:not(:active) .flex-roll__stage--static {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.flex-roll:hover:not(:active) .flex-roll__stage--hover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.flex-roll:active .flex-roll__stage--static,
+.flex-roll:active .flex-roll__stage--hover {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.flex-roll:active .flex-roll__stage--active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}

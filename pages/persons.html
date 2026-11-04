@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Создатели и исследователи машинного обучения: Алан Тьюринг, Фрэнк Розенблатт, Артур Сэмюэл, Джеффри Хинтон, Ян Лекун и их вклад в развитие алгоритмов.">
+  <title>Личности ML — Создатели ключевых алгоритмов и архитектур</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__container">
+      <a href="../index.html" class="site-logo" title="На главную">
+        <div class="site-logo__icon" aria-hidden="true">
+          <span class="logo-neuron">
+            <span class="logo-neuron__lines"></span>
+            <span class="logo-neuron__in-nodes"></span>
+            <span class="logo-neuron__out-node"></span>
+          </span>
+        </div>
+        <span class="site-logo__title">История <span>ML</span></span>
+      </a>
+
+      <button class="header__burger" id="burgerBtn" aria-label="Открыть навигацию" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="../index.html" class="nav__link">Главная</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="historyDropdownToggle">
+              История ML <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="stage-1.html" class="dropdown-menu__link">1. Зарождение (1950–1960-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-2.html" class="dropdown-menu__link">2. Зимы ИИ (1970–1980-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-3.html" class="dropdown-menu__link">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-4.html" class="dropdown-menu__link">4. Глубокое обучение (2010–2016)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-5.html" class="dropdown-menu__link">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item"><a href="persons.html" class="nav__link">Личности ML</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="tasksDropdownToggle">
+              Задания <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="task-1.html" class="dropdown-menu__link">Задание 1: Рисунок на CSS</a></li>
+              <li class="dropdown-menu__item"><a href="task-2.html" class="dropdown-menu__link">Задание 2: Flexbox-интерактив</a></li>
+              <li class="dropdown-menu__item"><a href="task-3.html" class="dropdown-menu__link">Задание 3: Интерактивный DOM-тест</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+
+      <section class="hero">
+        <h1 class="hero__title">Люди, которые научили компьютеры учиться</h1>
+        <p class="hero__lead" style="margin-bottom: 0;">
+          За каждой математической формулой, строкой кода и архитектурой нейросети стоят выдающиеся исследователи, 
+          которые десятилетиями преодолевали скепсис и заложили фундамент современного машинного обучения.
+        </p>
+      </section>
+
+      <section>
+        <div class="persons-grid">
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/turing.jpg" alt="Портрет Алана Тьюринга" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Алан Тьюринг</h2>
+            <div class="person-card__role">Основоположник теории вычислений (1912–1954)</div>
+            <p class="person-card__bio">
+              Британский математик и криптограф, взломавший шифр «Энигмы», доказавший принципиальную вычислимость алгоритмов и предложивший проверять разумность машин через слепой текстовый диалог в статье 1950 года.
+            </p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/samuel.jpg" alt="Портрет Артура Сэмюэла" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Артур Сэмюэл</h2>
+            <div class="person-card__role">Автор термина «Machine Learning» (1901–1990)</div>
+            <p class="person-card__bio">
+              Инженер IBM, доказавший обучаемость машин на практике. В 1950-х годах он написал программу для шашек, игравшую тысячи партий против самой себя на ламповой ЭВМ IBM 704. Именно Сэмюэл закрепил в литературе термин «Machine Learning».
+            </p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/rosenblatt.jpg" alt="Фрэнк Розенблатт" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Фрэнк Розенблатт</h2>
+            <div class="person-card__role">Создатель перцептрона (1928–1971)</div>
+            <p class="person-card__bio">
+              В 1957 году предложил первую математическую модель искусственного нейрона и воплотил её в физической установке Mark I Perceptron. Настройка числовых весов в ней происходила вращением потенциометров с помощью миниатюрных электромоторов.
+            </p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/minsky.jpg" alt="Марвин Минский" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Марвин Минский</h2>
+            <div class="person-card__role">Исследователь когнитивных систем (1927–2016)</div>
+            <p class="person-card__bio">
+              Математик из MIT, чья монография «Перцептроны» 1969 года вскрыла неспособность однослойных сетей решать задачу нелинейного разделения XOR и на полтора десятилетия заморозила гранты на коннекционизм.
+            </p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/vapnik.jpg" alt="Владимир Вапник" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Владимир Вапник</h2>
+            <div class="person-card__role">Создатель метода опорных векторов (Род. 1936)</div>
+            <p class="person-card__bio">
+              Один из авторов статистической теории восстановления зависимостей по эмпирическим данным. В 1990-х годах совместно с Алексеем Червоненкисом разработал метод опорных векторов (SVM), сведя классификацию к задаче квадратичного программирования с глобальным оптимумом.
+            </p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/lecun.jpg" alt="Ян Лекун" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Ян Лекун</h2>
+            <div class="person-card__role">Разработчик свёрточных сетей CNN (Род. 1960)</div>
+            <p class="person-card__bio">
+              Французский ученый, адаптировавший алгоритм обратного распространения ошибки под двумерную сетку пикселей. Его архитектура LeNet-5 в 1998 году легла в основу промышленного считывания почтовых индексов и чеков в США. Сегодня Лекун руководит фундаментальными исследованиями ИИ в Meta.
+            </p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/hinton.jpg" alt="Джеффри Хинтон" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Джеффри Хинтон</h2>
+            <div class="person-card__role">Исследователь глубоких нейросетей (Род. 1947)</div>
+            <p class="person-card__bio">
+              Британо-канадский когнитивный психолог, развивавший стохастическое обучение глубоких сетей вопреки академическому скепсису, пока его архитектура AlexNet в 2012 году не выиграла соревнование ImageNet, за что в 2024 году он был удостоен Нобелевской премии по физике.
+            </p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/feifeili.jpg" alt="Фэй-Фэй Ли" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Фэй-Фэй Ли</h2>
+            <div class="person-card__role">Инициатор проекта ImageNet (Род. 1976)</div>
+            <p class="person-card__bio">
+              Профессор Стэнфордского университета, понявшая решающее значение объема обучающих данных. Вместо усложнения формул она организовала краудсорсинговую разметку 14 миллионов фотографий для открытой базы ImageNet. Созданный ею бенчмарк послужил катализатором прорыва глубокого обучения.
+            </p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-card__avatar">
+              <img src="../images/hassabis.jpg" alt="Демис Хассабис" loading="lazy">
+            </div>
+            <h2 class="person-card__name">Демис Хассабис</h2>
+            <div class="person-card__role">Создатель AlphaGo и AlphaFold (Род. 1976)</div>
+            <p class="person-card__bio">
+              Шахматный мастер и нейробиолог, основавший лабораторию Google DeepMind для исследований обучения с подкреплением. Под его руководством программа AlphaGo обыграла сильнейших игроков в го, а система AlphaFold расшифровала пространственную структуру 200 миллионов белков, принеся Хассабису Нобелевскую премию по химии 2024 года.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4 class="footer__col-title">О проекте</h4>
+          <p>Учебный проект по истории машинного обучения в рамках курса «Верстка и прототипирование сайтов».</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Этапы истории ML</h4>
+          <ul class="footer__links">
+            <li><a href="stage-1.html">1. Зарождение (1950–1960-е)</a></li>
+            <li><a href="stage-2.html">2. Зимы ИИ (1970–1980-е)</a></li>
+            <li><a href="stage-3.html">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+            <li><a href="stage-4.html">4. Глубокое обучение (2010–2016)</a></li>
+            <li><a href="stage-5.html">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Задания</h4>
+          <ul class="footer__links">
+            <li><a href="task-1.html">Задание 1: Рисунок на CSS</a></li>
+            <li><a href="task-2.html">Задание 2: Flexbox-интерактив</a></li>
+            <li><a href="task-3.html">Задание 3: Интерактивный DOM-тест</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Навигация</h4>
+          <ul class="footer__links">
+            <li><a href="../index.html">Главная страница</a></li>
+            <li><a href="persons.html">Личности ML</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

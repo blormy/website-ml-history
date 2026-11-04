@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="История ML. Этап 5: Эра Трансформеров и Больших Языковых Моделей (2017 — н.в.). Механизм Attention, суперкомпьютеры, взрыв ChatGPT и будущее AGI.">
+  <title>Этап 5: Трансформеры и LLM (2017 — н.в.) — История ML</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__container">
+      <a href="../index.html" class="site-logo" title="На главную">
+        <div class="site-logo__icon" aria-hidden="true">
+          <span class="logo-neuron">
+            <span class="logo-neuron__lines"></span>
+            <span class="logo-neuron__in-nodes"></span>
+            <span class="logo-neuron__out-node"></span>
+          </span>
+        </div>
+        <span class="site-logo__title">История <span>ML</span></span>
+      </a>
+
+      <button class="header__burger" id="burgerBtn" aria-label="Открыть навигацию" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="../index.html" class="nav__link">Главная</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="historyDropdownToggle">
+              История ML <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="stage-1.html" class="dropdown-menu__link">1. Зарождение (1950–1960-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-2.html" class="dropdown-menu__link">2. Зимы ИИ (1970–1980-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-3.html" class="dropdown-menu__link">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-4.html" class="dropdown-menu__link">4. Глубокое обучение (2010–2016)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-5.html" class="dropdown-menu__link">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item"><a href="persons.html" class="nav__link">Личности ML</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="tasksDropdownToggle">
+              Задания <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="task-1.html" class="dropdown-menu__link">Задание 1: Рисунок на CSS</a></li>
+              <li class="dropdown-menu__item"><a href="task-2.html" class="dropdown-menu__link">Задание 2: Flexbox-интерактив</a></li>
+              <li class="dropdown-menu__item"><a href="task-3.html" class="dropdown-menu__link">Задание 3: Интерактивный DOM-тест</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <article class="article-wrap">
+
+        <header class="article-header">
+          <h1 class="hero__title">Архитектура Transformer и превращение текста в универсальный интерфейс</h1>
+        </header>
+
+        <div class="article-body">
+
+          <p>
+            Летом 2017 года инженеры Google Brain опубликовали статью «Attention Is All You Need», предложив архитектуру Transformer. До этого в обработке естественного языка доминировали рекуррентные нейросети (RNN, LSTM), но их последовательная природа создавала фундаментальное препятствие: шаг вычисления <em>t</em> строго зависел от шага <em>t</em> − 1, что исключало параллельное обучение на кластерах ускорителей и приводило к потере контекста в длинных документах.
+          </p>
+
+          <h2>Архитектура Transformer и механизм внимания</h2>
+
+          <p>
+            В июне 2017 года группа исследователей из лабораторий Google Brain и Google Research 
+            (Ашиш Васвани, Ноам Шазир, Ники Пармар, Якоб Ушкорайт, Ллион Джонс, Эйдан Гомес, Лукаш Кайзер и Илья Полосухин) 
+            опубликовала научную статью под названием 
+            <strong>«Attention Is All You Need» («Внимание — это все, что вам нужно»)</strong>.
+          </p>
+
+          <p>
+            Авторы предложили полностью отказаться от рекуррентных связей в пользу архитектуры <strong>Transformer (Трансформер)</strong>, 
+            основанной на математическом механизме <strong>самовнимания (Self-Attention)</strong>.
+          </p>
+
+          <p>
+            <strong>Принцип работы механизма внимания:</strong> рассмотрим пример из веб-разработки: <em>«Сервер отклонил запрос клиента, потому что он исчерпал лимит памяти»</em>. Человеку очевидно: память закончилась у сервера. Но если изменить условие: <em>«Сервер заблокировал запрос клиента, потому что он превысил лимит частоты обращений»</em>, местоимение «он» относится уже к клиенту. Традиционные алгоритмы часто ошибались, связывая местоимение с ближайшим существительным. Механизм Self-Attention рассчитывает весовые коэффициенты внимания между <strong>всеми токенами одновременно</strong>: вектор слова «он» динамически насыщается контекстом именно того узла, с которым связано действие, независимо от расстояния между ними в предложении.
+          </p>
+
+          <p>
+            Ключевым инженерным преимуществом трансформеров стала высокая степень параллелизуемости вычислений: 
+            текст подается в сеть блоками токенов, что позволяет эффективно распределять нагрузку по кластерам GPU и TPU.
+          </p>
+
+          <h2>Дата-центры и масштабирование языковых моделей</h2>
+
+          <figure class="article-image">
+            <img src="../images/datacenter.jpg" alt="Дата-центр с серверами GPU" loading="lazy">
+            <figcaption class="article-image__caption">Современные дата-центры с тысячами специализированных ускорителей для обучения больших языковых моделей</figcaption>
+          </figure>
+
+          <p>
+            Появление трансформеров дало импульс развитию класса больших языковых моделей (Large Language Models, LLM). 
+            В 2018 году Google представила двунаправленную модель <strong>BERT</strong>, показавшую высокие результаты в задачах понимания текста и поиска. 
+            В то же время лаборатория <strong>OpenAI</strong> сосредоточилась на масштабировании авторегрессионных моделей семейства <strong>GPT</strong> 
+            (Generative Pre-trained Transformer).
+          </p>
+
+          <p>
+            Принцип обучения моделей GPT строится на самоконтролируемом обучении (Self-Supervised Learning) на масштабных корпусах текстов 
+            с целевой задачей предсказания следующего токена.
+          </p>
+
+          <p>
+            Эволюция масштаба моделей GPT:
+          </p>
+
+          <ul>
+            <li>В <strong>GPT-1 (2018)</strong> со 117 миллионами параметров была доказана эффективность генеративного предварительного обучения трансформера на неразмеченном корпусе книг.</li>
+            <li>Модель <strong>GPT-2 (2019)</strong> масштабировалась до 1,5 миллиарда параметров и продемонстрировала генерацию связных многоабзацных статей без целевой адаптации под конкретные задачи.</li>
+            <li>Релиз <strong>GPT-3 (2020)</strong> с объемом 175 миллиардов параметров выявил эффект <em>обучения в контексте (in-context learning)</em>: модель научилась переводить языки, отвечать на фактологические вопросы и писать код по текстовой инструкции без изменения весов.</li>
+            <li>Флагман <strong>GPT-4 (2023)</strong> перешел на архитектуру смеси экспертов (MoE) с мультимодальной поддержкой изображений и показал способность решать сложные логические задачи на уровне университетских тестов.</li>
+          </ul>
+
+          <h2>Ноябрь 2022 года: Релиз ChatGPT и диалоговые ассистенты</h2>
+
+          <figure class="article-image">
+            <img src="../images/chatgpt.jpg" alt="Логотип OpenAI" loading="lazy">
+            <figcaption class="article-image__caption">Логотип компании OpenAI, создавшей чат-бот ChatGPT</figcaption>
+          </figure>
+
+          <p>
+            30 ноября 2022 года OpenAI открыла публичный доступ к диалоговой модели <strong>ChatGPT</strong>. 
+            Ключевым новшеством стало применение метода <strong>RLHF (Reinforcement Learning from Human Feedback)</strong> — 
+            обучения с подкреплением на основе отзывов людей, что позволило выравнивать ответы модели в сторону структурированного, 
+            фактологически последовательного диалога.
+          </p>
+
+          <p>
+            Удобный интерфейс и высокое качество ответов сделали технологию массовой: 
+            в течение первых двух месяцев аудитория сервиса превысила 100 миллионов активных пользователей.
+          </p>
+
+          <p>
+            ChatGPT продемонстрировал возможности практического использования языковых моделей для написания кода, 
+            реферирования научных публикаций, подготовки учебных материалов и решения прикладных аналитических задач.
+          </p>
+
+          <h2>Мультимодальность, рассуждающие модели и агентные системы</h2>
+
+          <p>
+            К 2025–2026 годам машинное обучение перешагнуло рамки классического текстового чат-бота. Современные мультимодальные модели — Claude 5.5 от Anthropic, Gemini от Google, GPT-6.1 от OpenAI и открытые семейства вроде LLaMA и DeepSeek — нативно воспринимают текст, аудиосигналы, изображения и видеопотоки в едином латентном пространстве.
+          </p>
+
+          <p>
+            Ключевым технологическим сдвигом стало появление <strong>рассуждающих моделей (Reasoning Models)</strong>, использующих вычисления во время генерации ответа (test-time compute). В отличие от стандартного посимвольного вывода, такие системы формируют развернутые скрытые цепочки рассуждений, тестируют промежуточные гипотезы и исправляют допущенные ошибки при решении сложных математических задач и анализе архитектуры ПО.
+          </p>
+
+          <p>
+            Параллельно развивается направление <strong>автономных агентных систем (AI Agents)</strong>. Получив доступ к инструментам — терминалу, браузеру и внешним API, — модели берут на себя многоэтапную работу: написание и верификацию программных модулей, взаимодействие с базами данных и автоматизацию прикладных инженерных процессов.
+          </p>
+
+          <p>
+            <strong>Применение ML в фундаментальных науках:</strong> машинное обучение стало незаменимым в естественных науках. Система <strong>AlphaFold</strong> от Google DeepMind выполнила предсказание пространственных структур более чем 200 миллионов белков, за что ее создатели в 2024 году были удостоены Нобелевской премии по химии. Методы ML также применяются для моделирования термоядерной плазмы, синтеза новых полупроводников и анализа астрофизических данных.
+          </p>
+
+          <p>
+            В 2024 году создание теоретического базиса искусственных нейросетей получило признание мирового академического сообщества: Джеффри Хинтон и Джон Хопфилд получили Нобелевскую премию по физике. Из узкой ветви вычислительной математики машинное обучение превратилось в универсальный инструмент автоматизации познания и проектирования технологий.
+          </p>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4 class="footer__col-title">О проекте</h4>
+          <p>Учебный проект по истории машинного обучения в рамках курса «Верстка и прототипирование сайтов».</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Этапы истории ML</h4>
+          <ul class="footer__links">
+            <li><a href="stage-1.html">1. Зарождение (1950–1960-е)</a></li>
+            <li><a href="stage-2.html">2. Зимы ИИ (1970–1980-е)</a></li>
+            <li><a href="stage-3.html">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+            <li><a href="stage-4.html">4. Глубокое обучение (2010–2016)</a></li>
+            <li><a href="stage-5.html">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Задания</h4>
+          <ul class="footer__links">
+            <li><a href="task-1.html">Задание 1: Рисунок на CSS</a></li>
+            <li><a href="task-2.html">Задание 2: Flexbox-интерактив</a></li>
+            <li><a href="task-3.html">Задание 3: Интерактивный DOM-тест</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Навигация</h4>
+          <ul class="footer__links">
+            <li><a href="../index.html">Главная страница</a></li>
+            <li><a href="persons.html">Личности ML</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="История ML. Этап 3: Прагматизм, статистика и Deep Blue (1990–2000-е). Матч Каспарова против машины, алгоритмы SVM, спам-фильтры и рождение Big Data.">
+  <title>Этап 3: Статистика и Deep Blue (1990–2000-е) — История ML</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__container">
+      <a href="../index.html" class="site-logo" title="На главную">
+        <div class="site-logo__icon" aria-hidden="true">
+          <span class="logo-neuron">
+            <span class="logo-neuron__lines"></span>
+            <span class="logo-neuron__in-nodes"></span>
+            <span class="logo-neuron__out-node"></span>
+          </span>
+        </div>
+        <span class="site-logo__title">История <span>ML</span></span>
+      </a>
+
+      <button class="header__burger" id="burgerBtn" aria-label="Открыть навигацию" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="../index.html" class="nav__link">Главная</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="historyDropdownToggle">
+              История ML <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="stage-1.html" class="dropdown-menu__link">1. Зарождение (1950–1960-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-2.html" class="dropdown-menu__link">2. Зимы ИИ (1970–1980-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-3.html" class="dropdown-menu__link">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-4.html" class="dropdown-menu__link">4. Глубокое обучение (2010–2016)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-5.html" class="dropdown-menu__link">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item"><a href="persons.html" class="nav__link">Личности ML</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="tasksDropdownToggle">
+              Задания <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="task-1.html" class="dropdown-menu__link">Задание 1: Рисунок на CSS</a></li>
+              <li class="dropdown-menu__item"><a href="task-2.html" class="dropdown-menu__link">Задание 2: Flexbox-интерактив</a></li>
+              <li class="dropdown-menu__item"><a href="task-3.html" class="dropdown-menu__link">Задание 3: Интерактивный DOM-тест</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <article class="article-wrap">
+
+        <header class="article-header">
+          <h1 class="hero__title">Как прикладная статистика и победа Deep Blue вернули доверие к алгоритмам</h1>
+        </header>
+
+        <div class="article-body">
+
+          <p>
+            В 1990-х годах машинное обучение окончательно выделилось в самостоятельную инженерную дисциплину, порвав с абстрактными амбициями построения искусственного разума. Фокус сместился на строгую прикладную математику: методы выпуклой оптимизации, байесовский вывод и поиск глобальных экстремумов целевых функций. Вместо философских споров о мышлении алгоритмы сосредоточились на практических задачах с измеримыми числовыми метриками: классификации документов, фильтрации почтового трафика и прогнозировании временных рядов.
+          </p>
+
+          <h2>Матч 1997 года и победа Deep Blue над Гарри Каспаровым</h2>
+
+          <figure class="article-image">
+            <img src="../images/kasparov.jpg" alt="Гарри Каспаров" loading="lazy">
+            <figcaption class="article-image__caption">Гарри Каспаров — тринадцатый чемпион мира по шахматам, признанный одним из сильнейших гроссмейстеров в истории</figcaption>
+          </figure>
+
+          <p>
+            Шахматы долгое время рассматривались как эталон сложной интеллектуальной деятельности, требующей стратегического планирования и интуитивной оценки позиции. 
+            В мае 1997 года в Нью-Йорке состоялся матч из шести партий между чемпионом мира Гарри Каспаровым и специализированным суперкомпьютером <strong>IBM Deep Blue</strong>.
+          </p>
+
+          <figure class="article-image">
+            <img src="../images/deep_blue.jpg" alt="Суперкомпьютер IBM Deep Blue" loading="lazy">
+            <figcaption class="article-image__caption">Стойки аппаратного комплекса IBM Deep Blue во время матча в Нью-Йорке (1997 год)</figcaption>
+          </figure>
+
+          <p>
+            Архитектура Deep Blue включала 32 параллельных вычислительных узла и 480 специализированных процессоров, 
+            рассчитывавших до <strong>200 миллионов шахматных позиций в секунду</strong>. 
+            Матч завершился победой машины со счетом <strong>3,5 : 2,5</strong>. 
+            Хотя в основе работы Deep Blue лежали эвристический перебор вариантов и гроссмейстерская дебютная база, 
+            это событие доказало высокую эффективность масштабных параллельных вычислений в строго формализованных дискретных задачах.
+          </p>
+
+          <h2>Практические алгоритмы: SVM, Байес и Случайные леса</h2>
+
+          <p>
+            Параллельно с разработками в области игровых алгоритмов в университетских лабораториях сформировались 
+            классические методы машинного обучения, остающиеся актуальными и сегодня:
+          </p>
+
+          <div class="table-responsive">
+            <table class="article-table">
+              <thead>
+                <tr>
+                  <th>Алгоритм</th>
+                  <th>Авторы и год</th>
+                  <th>Основная идея</th>
+                  <th>Область применения</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Метод опорных векторов (SVM)</strong></td>
+                  <td>Владимир Вапник, Алексей Червоненкис (1995)</td>
+                  <td>Построение оптимальной разделяющей гиперплоскости с максимальным зазором (margin) между классами данных.</td>
+                  <td>Классификация текстов, биоинформатика, распознавание образов.</td>
+                </tr>
+                <tr>
+                  <td><strong>Наивный байесовский классификатор</strong></td>
+                  <td>Применение формулы Байеса (1990-е)</td>
+                  <td>Вероятностная оценка принадлежности объекта к классу на основе частотного анализа независимых признаков.</td>
+                  <td>Фильтрация нежелательной корреспонденции (спам-фильтры), классификация документов.</td>
+                </tr>
+                <tr>
+                  <td><strong>Случайный лес (Random Forest)</strong></td>
+                  <td>Лео Брейман (2001)</td>
+                  <td>Ансамбль множества решающих деревьев с усреднением их независимых прогнозов для снижения дисперсии.</td>
+                  <td>Банковский скоринг, оценка рисков, анализ табличных данных.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Ян Лекун и сверточная архитектура LeNet-5</h2>
+
+          <figure class="article-image">
+            <img src="../images/lecun.jpg" alt="Ян Лекун" loading="lazy">
+            <figcaption class="article-image__caption">Ян Лекун — автор архитектуры LeNet-5, лауреат премии Тьюринга и разработчик современных сверточных нейронных сетей</figcaption>
+          </figure>
+
+          <p>
+            В конце 1980-х и 1990-х годах, когда интерес к нейросетевым методам в целом оставался сдержанным, 
+            французский ученый <strong>Ян Лекун</strong> в лаборатории Bell Labs продолжал исследование градиентного обучения многослойных структур.
+          </p>
+
+          <p>
+            В 1998 году Лекун представил архитектуру <strong>LeNet-5</strong> — первую практически успешную сверточную нейросеть (CNN). 
+            Она моделировала принципы обработки зрительной информации: скользящее окно свертки последовательно извлекало локальные признаки — 
+            от простых контрастных границ до целостных контуров символов.
+          </p>
+
+          <p>
+            Система LeNet-5 нашла прямое промышленное применение: Почтовая служба США и финансовые институты внедрили ее 
+            для автоматического оптического считывания почтовых индексов и рукописных сумм на банковских чеках. 
+            Это стало важным доказательством жизнеспособности нейросетевого подхода при наличии подходящей архитектуры.
+          </p>
+
+          <h2>Предпосылки для перехода к Big Data</h2>
+
+          <p>
+            К 2009 году алгоритмы компьютерного зрения уперлись в барьер ручного конструирования признаков (SIFT, HOG): инженеры тратили месяцы на подбор пространственных фильтров, но точность классификации сложных сцен на бенчмарках PASCAL VOC не превышала 70%. Чтобы совершить следующий шаг, индустрии требовались два фактора: размеченный датасет из миллионов фотографий и вычислительная архитектура, способная обучать глубокие свёрточные слои за дни, а не за годы.
+          </p>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4 class="footer__col-title">О проекте</h4>
+          <p>Учебный проект по истории машинного обучения в рамках курса «Верстка и прототипирование сайтов».</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Этапы истории ML</h4>
+          <ul class="footer__links">
+            <li><a href="stage-1.html">1. Зарождение (1950–1960-е)</a></li>
+            <li><a href="stage-2.html">2. Зимы ИИ (1970–1980-е)</a></li>
+            <li><a href="stage-3.html">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+            <li><a href="stage-4.html">4. Глубокое обучение (2010–2016)</a></li>
+            <li><a href="stage-5.html">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Задания</h4>
+          <ul class="footer__links">
+            <li><a href="task-1.html">Задание 1: Рисунок на CSS</a></li>
+            <li><a href="task-2.html">Задание 2: Flexbox-интерактив</a></li>
+            <li><a href="task-3.html">Задание 3: Интерактивный DOM-тест</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Навигация</h4>
+          <ul class="footer__links">
+            <li><a href="../index.html">Главная страница</a></li>
+            <li><a href="persons.html">Личности ML</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

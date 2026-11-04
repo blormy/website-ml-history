@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="История ML. Этап 4: Революция Deep Learning (2010–2016). Триумф AlexNet на ImageNet, видеокарты GPU, Джеффри Хинтон и победа AlphaGo над человеком.">
+  <title>Этап 4: Глубокое обучение (2010–2016) — История ML</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__container">
+      <a href="../index.html" class="site-logo" title="На главную">
+        <div class="site-logo__icon" aria-hidden="true">
+          <span class="logo-neuron">
+            <span class="logo-neuron__lines"></span>
+            <span class="logo-neuron__in-nodes"></span>
+            <span class="logo-neuron__out-node"></span>
+          </span>
+        </div>
+        <span class="site-logo__title">История <span>ML</span></span>
+      </a>
+
+      <button class="header__burger" id="burgerBtn" aria-label="Открыть навигацию" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="../index.html" class="nav__link">Главная</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="historyDropdownToggle">
+              История ML <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="stage-1.html" class="dropdown-menu__link">1. Зарождение (1950–1960-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-2.html" class="dropdown-menu__link">2. Зимы ИИ (1970–1980-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-3.html" class="dropdown-menu__link">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-4.html" class="dropdown-menu__link">4. Глубокое обучение (2010–2016)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-5.html" class="dropdown-menu__link">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item"><a href="persons.html" class="nav__link">Личности ML</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="tasksDropdownToggle">
+              Задания <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="task-1.html" class="dropdown-menu__link">Задание 1: Рисунок на CSS</a></li>
+              <li class="dropdown-menu__item"><a href="task-2.html" class="dropdown-menu__link">Задание 2: Flexbox-интерактив</a></li>
+              <li class="dropdown-menu__item"><a href="task-3.html" class="dropdown-menu__link">Задание 3: Интерактивный DOM-тест</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <article class="article-wrap">
+
+        <header class="article-header">
+          <h1 class="hero__title">Прорыв глубокого обучения от ImageNet к победам AlexNet и AlphaGo</h1>
+        </header>
+
+        <div class="article-body">
+          <p>
+            К 2010 году классическое машинное обучение исчерпало возможности ручного конструирования признаков: инженеры годами подбирали дескрипторы SIFT и фильтры HOG, но точность распознавания сложных зрительных образов не росла. Прорыв произошел на стыке двух факторов: создания масштабных размеченных фотоколлекций и адаптации параллелизма видеокарт NVIDIA для обучения глубоких свёрточных сетей.
+          </p>
+
+          <h2>Проект ImageNet профессора Фэй-Фэй Ли</h2>
+
+          <p>
+            Одной из главных причин неудач ранних глубоких сетей была нехватка размеченных обучающих данных. 
+            При малом объеме выборки многослойная сеть быстро переобучалась, теряя обобщающую способность.
+          </p>
+
+          <p>
+            В 2007 году профессор Стэнфордского университета <strong>Фэй-Фэй Ли (Fei-Fei Li)</strong> инициировала масштабный проект 
+            по созданию принципиально новой базы данных изображений. 
+            Команда Фэй-Фэй Ли привлекла через краудсорсинговую платформу Amazon Mechanical Turk почти 50 000 участников из десятков стран. 
+            В созданную базу данных вошло более <strong>14 миллионов фотографий</strong>, категоризированных по 20 000 классам.
+          </p>
+
+          <p>
+            На базе этой коллекции был организован ежегодный открытый международный конкурс — <strong>ImageNet Challenge</strong>, 
+            ставший объективным бенчмарком качества алгоритмов компьютерного зрения.
+          </p>
+
+          <h2>AlexNet и поворотная точка 2012 года</h2>
+
+          <figure class="article-image">
+            <img src="../images/hinton.jpg" alt="Джеффри Хинтон" loading="lazy">
+            <figcaption class="article-image__caption">Джеффри Хинтон — лауреат премии Тьюринга и Нобелевской премии по физике 2024 года за фундаментальный вклад в нейросети</figcaption>
+          </figure>
+
+          <p>
+            В октябре 2012 года на соревновании ImageNet сверточная нейросеть <strong>AlexNet</strong>, 
+            разработанная Алексом Крижевским, Ильей Суцкевером и Джеффри Хинтоном, добилась отрыва более чем в 10 процентных пунктов от традиционных подходов, 
+            снизив частоту ошибок классификации с 26,1% до рекордных <strong>15,3%</strong>.
+          </p>
+
+          <p>
+            Успех AlexNet основывался на двух ключевых факторах:
+          </p>
+
+          <ul>
+            <li><strong>Глубокая сверточная архитектура:</strong> 8 обучаемых слоев с 60 миллионами параметров, функциями активации ReLU и слоями субдискретизации (pooling).</li>
+            <li><strong>Аппаратное ускорение на GPU:</strong> Алекс Крижевский реализовал эффективные алгоритмы матричных вычислений на языке CUDA для двух графических процессоров NVIDIA GeForce GTX 580, сократив время обучения с недель до нескольких дней.</li>
+          </ul>
+
+          <figure class="article-image">
+            <img src="../images/deep_learning.jpg" alt="Схема слоев глубокой нейронной сети" loading="lazy">
+            <figcaption class="article-image__caption">Иерархия представлений в глубоких сетях: от пикселей и элементарных границ к сложным геометрическим образам</figcaption>
+          </figure>
+
+          <p>
+            Результаты AlexNet наглядно доказали, что многослойные свёрточные сети способны самостоятельно извлекать иерархию зрительных признаков — от элементарных перепадов яркости до сложных контуров предметов. С этого момента началось масштабное внедрение методов глубокого обучения (Deep Learning) в научные исследования и индустрию.
+          </p>
+
+          <h2>AlphaGo и победа над человеком в го</h2>
+
+          <figure class="article-image">
+            <img src="../images/alphago.jpg" alt="Ли Седоль на матче против AlphaGo" loading="lazy">
+            <figcaption class="article-image__caption">Ли Седоль во время матча против программы AlphaGo в Сеуле (март 2016 года). Разработка DeepMind победила со счетом 4:1</figcaption>
+          </figure>
+
+          <p>
+            Древняя восточная игра <strong>Го</strong> традиционно считалась сложнейшей задачей для дискретного анализа. 
+            Размер доски 19×19 обуславливает огромное число возможных позиций (порядка 10<sup>170</sup>), 
+            из-за чего методы прямого перебора, подобные Deep Blue, оказывались неприменимы.
+          </p>
+
+          <p>
+            В марте 2016 года компания Google DeepMind под руководством Демиса Хассабиса провела в Сеуле матч между программой <strong>AlphaGo</strong> 
+            и одним из сильнейших мастеров мира 9 дана Ли Седолем. 
+            AlphaGo сочетала глубокие сверточные сети для оценки позиции и политики ходов с поиском по дереву Монте-Карло (MCTS), 
+            обучаясь как на партиях квалифицированных игроков, так и в режиме игры с самой собой (Reinforcement Learning).
+          </p>
+
+          <p>
+            Матч завершился победой AlphaGo со счетом <strong>4:1</strong>. 
+            Особое внимание экспертов привлек 37-й ход программы во второй партии: ход был нестандартным с точки зрения классической теории Го, 
+            но определил победную позицию машины. Этот результат наглядно продемонстрировал возможности глубокого обучения с подкреплением в неполных пространствах поиска.
+          </p>
+
+          <h2>Распространение нейросетей в прикладных сервисах</h2>
+
+          <p>
+            В течение 2014–2017 годов глубокое обучение вышло на уровень массового промышленного внедрения. Свёрточные модели легли в основу мобильной биометрии лица (Apple FaceID) и алгоритмов автоматического анализа томографических снимков в радиологии, рекуррентные акустические сети обеспечили работу голосовых ассистентов в смартфонах, а автопроизводители перевели на нейросети системы распознавания дорожной обстановки в автопилотах.
+          </p>
+
+          <p>
+            Однако в обработке текстов сохранялся барьер: рекуррентные архитектуры (RNN, LSTM) требовали строго последовательного прохода по словам. Они не поддавались параллелизации на кластерах GPU и теряли контекст в длинных документах. Индустрии требовался принципиально иной вычислительный подход, способный связывать токены напрямую.
+          </p>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4 class="footer__col-title">О проекте</h4>
+          <p>Учебный проект по истории машинного обучения в рамках курса «Верстка и прототипирование сайтов».</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Этапы истории ML</h4>
+          <ul class="footer__links">
+            <li><a href="stage-1.html">1. Зарождение (1950–1960-е)</a></li>
+            <li><a href="stage-2.html">2. Зимы ИИ (1970–1980-е)</a></li>
+            <li><a href="stage-3.html">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+            <li><a href="stage-4.html">4. Глубокое обучение (2010–2016)</a></li>
+            <li><a href="stage-5.html">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Задания</h4>
+          <ul class="footer__links">
+            <li><a href="task-1.html">Задание 1: Рисунок на CSS</a></li>
+            <li><a href="task-2.html">Задание 2: Flexbox-интерактив</a></li>
+            <li><a href="task-3.html">Задание 3: Интерактивный DOM-тест</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Навигация</h4>
+          <ul class="footer__links">
+            <li><a href="../index.html">Главная страница</a></li>
+            <li><a href="persons.html">Личности ML</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

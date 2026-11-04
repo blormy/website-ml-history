@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="История ML. Этап 1: Зарождение и первые шаги (1950–1960-е). Тест Тьюринга, шашечная программа Сэмюэла и первый Перцептрон Розенблатта.">
+  <title>Этап 1: Зарождение (1950–1960-е) — История ML</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__container">
+      <a href="../index.html" class="site-logo" title="На главную">
+        <div class="site-logo__icon" aria-hidden="true">
+          <span class="logo-neuron">
+            <span class="logo-neuron__lines"></span>
+            <span class="logo-neuron__in-nodes"></span>
+            <span class="logo-neuron__out-node"></span>
+          </span>
+        </div>
+        <span class="site-logo__title">История <span>ML</span></span>
+      </a>
+
+      <button class="header__burger" id="burgerBtn" aria-label="Открыть навигацию" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="../index.html" class="nav__link">Главная</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="historyDropdownToggle">
+              История ML <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="stage-1.html" class="dropdown-menu__link">1. Зарождение (1950–1960-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-2.html" class="dropdown-menu__link">2. Зимы ИИ (1970–1980-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-3.html" class="dropdown-menu__link">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-4.html" class="dropdown-menu__link">4. Глубокое обучение (2010–2016)</a></li>
+              <li class="dropdown-menu__item"><a href="stage-5.html" class="dropdown-menu__link">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item"><a href="persons.html" class="nav__link">Личности ML</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="tasksDropdownToggle">
+              Задания <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="task-1.html" class="dropdown-menu__link">Задание 1: Рисунок на CSS</a></li>
+              <li class="dropdown-menu__item"><a href="task-2.html" class="dropdown-menu__link">Задание 2: Flexbox-интерактив</a></li>
+              <li class="dropdown-menu__item"><a href="task-3.html" class="dropdown-menu__link">Задание 3: Интерактивный DOM-тест</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <article class="article-wrap">
+
+        <header class="article-header">
+          <h1 class="hero__title">От мысленного эксперимента Тьюринга к аппаратному перцептрону</h1>
+        </header>
+
+        <div class="article-body">
+
+          <p>
+            В 1950 году британский логик Алан Тьюринг сформулировал концептуальный критерий машинного интеллекта, а уже в 1958 году в США заработала первая физическая нейросеть Mark I. В эту эпоху компьютеры занимали целые залы, потребляли десятки киловатт электроэнергии и рассчитывали баллистические траектории по жестко заданным программам. Идея о том, что вычислительная система способна самостоятельно подбирать числовые веса и обучаться на собственном опыте, стала фундаментальным разрывом с традиционной алгоритмической практикой.
+          </p>
+
+          <h2>Алан Тьюринг и вопрос о машинном мышлении</h2>
+
+          <figure class="article-image">
+            <img src="../images/turing.jpg" alt="Алан Тьюринг" loading="lazy">
+            <figcaption class="article-image__caption">Алан Матисон Тьюринг (1912–1954) — британский математик, взломавший шифр «Энигмы» и заложивший теоретические основы вычислений</figcaption>
+          </figure>
+
+          <p>
+            В 1950 году британский логик и математик Алан Тьюринг опубликовал в философском журнале <em>Mind</em> фундаментальную статью 
+            «Вычислительные машины и разум» (<em>Computing Machinery and Intelligence</em>). 
+            Тьюринг предложил отказаться от абстрактных дискуссий о природе человеческого сознания и сосредоточиться на практическом поведенческом критерии.
+          </p>
+
+          <p>
+            Этот эксперимент получил известность как <strong>Тест Тьюринга</strong> («Игра в имитацию»). 
+            Суть эксперимента: человек-экзаменатор ведет текстовый диалог с двумя невидимыми собеседниками — другим человеком и компьютерной программой. 
+            Если экзаменатор не может достоверно определить, кто именно отвечает на вопросы, программа считается успешно сымитировавшей человеческое поведение.
+          </p>
+
+          <p>
+            «Вместо того чтобы пытаться создать программу, имитирующую разум взрослого человека, почему бы не попытаться создать программу, имитирующую разум ребенка? Если затем подвергнуть ее надлежащему воспитанию и обучению, мы получим взрослый мозг» (Алан Тьюринг, «Computing Machinery and Intelligence», 1950).
+          </p>
+
+          <p>
+            Именно эта формулировка Тьюринга заложила концептуальную основу машинного обучения: строить обучаемые структуры, накапливающие опыт через данные.
+          </p>
+
+          <h2>Артур Сэмюэл и появление термина «Machine Learning»</h2>
+
+          <figure class="article-image">
+            <img src="../images/ibm704.jpg" alt="ЭВМ IBM 704" loading="lazy">
+            <figcaption class="article-image__caption">Электронная вычислительная машина IBM 704 с памятью на магнитных сердечниках, на которой Сэмюэл проводил эксперименты по машинному обучению</figcaption>
+          </figure>
+
+          <p>
+            В 1952 году инженер исследовательской лаборатории IBM Артур Сэмюэл начал практические эксперименты по обучению алгоритмов. 
+            В качестве исследовательской задачи он выбрал шашки (checkers) — игру с четкими правилами и обозримым пространством состояний.
+          </p>
+
+          <p>
+            Оперативная память компьютера IBM 704 составляла всего несколько тысяч машинных слов, поэтому перебрать все возможные партии было невозможно. 
+            Сэмюэл разработал <strong>оценочную функцию</strong>, учитывавшую ключевые параметры позиции: материальный баланс, контроль центральных полей и подвижность фигур. 
+            Каждому параметру соответствовал числовой весовой коэффициент.
+          </p>
+
+          <p>
+            В процессе самообучения программа играла тысячи партий против самой себя. 
+            Если определенный признак регулярно приводил к поражению, его вес снижался, а если способствовал победе — увеличивался. 
+            В 1959 году Сэмюэл опубликовал статью «Some Studies in Machine Learning Using the Game of Checkers», где впервые определил 
+            <strong>машинное обучение (Machine Learning)</strong> как область исследований, предоставляющую компьютерам способность обучаться без явного прямого программирования всех возможных ситуаций. 
+            К 1961 году программа стабильно обыгрывала опытных любителей шашек.
+          </p>
+
+          <h2>Фрэнк Розенблатт и аппаратный перцептрон Mark I</h2>
+
+          <figure class="article-image">
+            <img src="../images/rosenblatt.jpg" alt="Фрэнк Розенблатт" loading="lazy">
+            <figcaption class="article-image__caption">Фрэнк Розенблатт (1928–1971) — американский психолог и создатель первой модели искусственного нейрона</figcaption>
+          </figure>
+
+          <p>
+            В 1957 году психолог Корнеллского университета Фрэнк Розенблатт предложил математическую модель восприятия информации мозгом, получившую название <strong>Перцептрон</strong>. 
+            В 1958 году на средства Управления военно-морских исследований США Розенблатт сконструировал физический аппарат — <strong>Mark I Perceptron</strong>.
+          </p>
+
+          <figure class="article-image">
+            <img src="../images/mark1_perceptron.jpg" alt="Mark I Perceptron аппаратная установка" loading="lazy">
+            <figcaption class="article-image__caption">Аппаратный комплекс Mark I Perceptron: матрица фотоэлементов и блок моторизованных потенциометров</figcaption>
+          </figure>
+
+          <p>
+            В аппаратную архитектуру Mark I Розенблатт заложил три взаимосвязанных узла. Оптическая матрица 20×20 из 400 фотоэлементов служила искусственной сетчаткой, принимавшей проекции изображений. Сигналы с фотоэлементов поступали на блок весовых коэффициентов — массив переменных сопротивлений (потенциометров), положение которых физически регулировалось миниатюрными электромоторами. Взвешенные сигналы суммировались и поступали на пороговый дискриминатор: если суммарный потенциал превышал заданный порог, установка фиксировала срабатывание искусственного нейрона.
+          </p>
+
+          <p>
+            Обучение происходило по правилу коррекции ошибки: при неверном ответе электромоторы поворачивали потенциометры, меняя сопротивление соответствующих связей. 
+            После нескольких сотен показов установка научилась уверенно распознавать простые геометрические фигуры и отдельные печатные буквы.
+          </p>
+
+          <h2>Первые ожидания и границы однослойной модели</h2>
+
+          <p>
+            В июле 1958 года газета The New York Times с подачи ВМС США назвала перцептрон «зародышем электронного компьютера, который сможет ходить, говорить, видеть, писать и воспроизводить себя». Однако общественная эйфория разбилась о математическую теорию: однослойный перцептрон умел строить лишь линейные разделяющие гиперплоскости, что в 1969 году наглядно доказали Минский и Пейперт, спровоцировав первую волну заморозки финансирования.
+          </p>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4 class="footer__col-title">О проекте</h4>
+          <p>Учебный проект по истории машинного обучения в рамках курса «Верстка и прототипирование сайтов».</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Этапы истории ML</h4>
+          <ul class="footer__links">
+            <li><a href="stage-1.html">1. Зарождение (1950–1960-е)</a></li>
+            <li><a href="stage-2.html">2. Зимы ИИ (1970–1980-е)</a></li>
+            <li><a href="stage-3.html">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+            <li><a href="stage-4.html">4. Глубокое обучение (2010–2016)</a></li>
+            <li><a href="stage-5.html">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Задания</h4>
+          <ul class="footer__links">
+            <li><a href="task-1.html">Задание 1: Рисунок на CSS</a></li>
+            <li><a href="task-2.html">Задание 2: Flexbox-интерактив</a></li>
+            <li><a href="task-3.html">Задание 3: Интерактивный DOM-тест</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Навигация</h4>
+          <ul class="footer__links">
+            <li><a href="../index.html">Главная страница</a></li>
+            <li><a href="persons.html">Личности ML</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
