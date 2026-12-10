@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Курсовая работа: обучающая игра «Башня-болтушка» — итоги и рейтинг игроков.">
+  <title>Башня-болтушка — Рейтинг игроков</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/game.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__container">
+      <a href="../../index.html" class="site-logo" title="На главную">
+        <div class="site-logo__icon" aria-hidden="true">
+          <span class="logo-neuron">
+            <span class="logo-neuron__lines"></span>
+            <span class="logo-neuron__in-nodes"></span>
+            <span class="logo-neuron__out-node"></span>
+          </span>
+        </div>
+        <span class="site-logo__title">История <span>ML</span></span>
+      </a>
+
+      <button class="header__burger" id="burgerBtn" aria-label="Открыть навигацию" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="../../index.html" class="nav__link">Главная</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="historyDropdownToggle">
+              История ML <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="../../pages/stage-1.html" class="dropdown-menu__link">1. Зарождение (1950–1960-е)</a></li>
+              <li class="dropdown-menu__item"><a href="../../pages/stage-2.html" class="dropdown-menu__link">2. Зимы ИИ (1970–1980-е)</a></li>
+              <li class="dropdown-menu__item"><a href="../../pages/stage-3.html" class="dropdown-menu__link">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+              <li class="dropdown-menu__item"><a href="../../pages/stage-4.html" class="dropdown-menu__link">4. Глубокое обучение (2010–2016)</a></li>
+              <li class="dropdown-menu__item"><a href="../../pages/stage-5.html" class="dropdown-menu__link">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item"><a href="../../pages/persons.html" class="nav__link">Личности ML</a></li>
+
+          <li class="nav__item nav__item--dropdown">
+            <a href="#" class="nav__link" id="tasksDropdownToggle">
+              Задания <span class="nav__dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-menu__item"><a href="../../pages/task-1.html" class="dropdown-menu__link">Задание 1: Рисунок на CSS</a></li>
+              <li class="dropdown-menu__item"><a href="../../pages/task-2.html" class="dropdown-menu__link">Задание 2: Flexbox-интерактив</a></li>
+              <li class="dropdown-menu__item"><a href="../../pages/task-3.html" class="dropdown-menu__link">Задание 3: Интерактивный DOM-тест</a></li>
+              <li class="dropdown-menu__item"><a href="../index.html" class="dropdown-menu__link">Курсовая: Башня-болтушка</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <article class="article-wrap">
+
+        <header class="article-header" style="margin-bottom: 1.5rem;">
+          <h1 class="hero__title">Башня-болтушка — Итоги и рейтинг</h1>
+        </header>
+
+        <div class="article-body">
+          <div class="game-nav">
+            <div class="game-nav__links">
+              <a href="../index.html" id="navStartLink" class="game-nav__link" title="Вернуться на главную страницу и сменить игрока">Главная страница</a>
+              <a href="game.html" id="navGameLink" class="game-nav__link" title="Начать новую игру">Игра</a>
+              <a href="rating.html" class="game-nav__link game-nav__link--active" title="Таблица результатов">Рейтинг</a>
+            </div>
+            <div class="game-nav__player">Игрок: <strong id="navPlayerName">Гость</strong></div>
+          </div>
+
+          <div class="rating-summary" id="lastGameSummary" style="display: none;"></div>
+
+          <section class="game-panel">
+            <div class="rating-controls">
+              <div class="rating-controls__group">
+                <label for="ratingSort" style="font-size: 0.9rem; font-weight: 600;">Сортировка:</label>
+                <select id="ratingSort" class="rating-select">
+                  <option value="score_desc">По баллам (сначала больше)</option>
+                  <option value="date_desc">По дате (сначала новые)</option>
+                  <option value="name_asc">По имени (А–Я)</option>
+                </select>
+
+                <label for="ratingFilter" style="font-size: 0.9rem; font-weight: 600;">Сложность:</label>
+                <select id="ratingFilter" class="rating-select">
+                  <option value="all">Все уровни</option>
+                  <option value="easy">Лёгкий</option>
+                  <option value="medium">Средний</option>
+                  <option value="hard">Сложный</option>
+                </select>
+              </div>
+
+              <div class="rating-controls__group">
+                <button type="button" class="btn btn--primary btn--sm" id="btnPlayAgain">Играть снова</button>
+                <button type="button" class="btn btn--secondary btn--sm" id="btnChangePlayer">Сменить игрока</button>
+                <button type="button" class="btn btn--secondary btn--sm" id="btnClearRating">Очистить рейтинг</button>
+              </div>
+            </div>
+
+            <div class="table-responsive" id="ratingTableWrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Игрок</th>
+                    <th>Сложность</th>
+                    <th>Уровни</th>
+                    <th>Баллы</th>
+                    <th>Штрафы</th>
+                    <th>Итог</th>
+                    <th>Дата</th>
+                  </tr>
+                </thead>
+                <tbody id="ratingBody"></tbody>
+              </table>
+            </div>
+
+            <div class="rating-empty" id="ratingEmpty" style="display: none;">
+              Пока нет сохранённых результатов. Сыграйте хотя бы одну партию, чтобы попасть в рейтинг.
+            </div>
+          </section>
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4 class="footer__col-title">О проекте</h4>
+          <p>Учебный проект по истории машинного обучения в рамках курса «Верстка и прототипирование сайтов».</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Этапы истории ML</h4>
+          <ul class="footer__links">
+            <li><a href="../../pages/stage-1.html">1. Зарождение (1950–1960-е)</a></li>
+            <li><a href="../../pages/stage-2.html">2. Зимы ИИ (1970–1980-е)</a></li>
+            <li><a href="../../pages/stage-3.html">3. Статистика и Deep Blue (1990–2000-е)</a></li>
+            <li><a href="../../pages/stage-4.html">4. Глубокое обучение (2010–2016)</a></li>
+            <li><a href="../../pages/stage-5.html">5. Трансформеры и LLM (2017 — н.в.)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Задания</h4>
+          <ul class="footer__links">
+            <li><a href="../../pages/task-1.html">Задание 1: Рисунок на CSS</a></li>
+            <li><a href="../../pages/task-2.html">Задание 2: Flexbox-интерактив</a></li>
+            <li><a href="../../pages/task-3.html">Задание 3: Интерактивный DOM-тест</a></li>
+            <li><a href="../index.html">Курсовая: Башня-болтушка</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Навигация</h4>
+          <ul class="footer__links">
+            <li><a href="../../index.html">Главная страница</a></li>
+            <li><a href="../../pages/persons.html">Личности ML</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/rating.js"></script>
+</body>
+</html>
+
