@@ -43,6 +43,15 @@ document.addEventListener('DOMContentLoaded', function () {
   var memoBtn = document.getElementById('btnMemo');
   var finishLevelBtn = document.getElementById('btnFinishLevel');
   var finishGameBtn = document.getElementById('btnFinishGame');
+  var toggleSiteNavBtn = document.getElementById('btnToggleSiteNav');
+
+  if (toggleSiteNavBtn) {
+    toggleSiteNavBtn.addEventListener('click', function () {
+      var isOpen = document.body.classList.toggle('is-site-nav-open');
+      toggleSiteNavBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggleSiteNavBtn.textContent = isOpen ? 'Свернуть меню ▴' : 'Меню сайта ▾';
+    });
+  }
 
   var state = {
     level: 1,

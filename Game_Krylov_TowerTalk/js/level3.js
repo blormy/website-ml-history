@@ -86,6 +86,8 @@ function initLevel3Round(ctx) {
 
   function setFeedback(text, isOk) {
     feedback.textContent = text;
+    feedback.className = 'stage-feedback';
+    void feedback.offsetWidth;
     feedback.className = 'stage-feedback ' + (isOk ? 'stage-feedback--ok' : 'stage-feedback--err');
   }
 
@@ -167,9 +169,10 @@ function initLevel3Round(ctx) {
 
         if (state.round >= cfg.rounds) {
           state.active = false;
+          setFeedback('Все башни уровня построены!', true);
           state.roundTimeoutId = setTimeout(function () {
             ctx.endLevel(true, 'Поздравляем! Вы построили и озвучили все башни.');
-          }, 1300);
+          }, 3000);
         } else {
           state.active = false;
           setFeedback('Башня собрана! Следующий раунд...', true);
@@ -177,7 +180,7 @@ function initLevel3Round(ctx) {
             state.round++;
             ctx.updateHud();
             initLevel3Round(ctx);
-          }, 1300);
+          }, 3000);
         }
       } else {
         slotEls[currentTier].classList.add('is-current');

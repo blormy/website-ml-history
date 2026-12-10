@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="../css/game.css">
 </head>
 
-<body>
+<body class="page-game">
 
-  <header class="header">
+  <header class="header" id="siteHeader">
     <div class="container header__container">
       <a href="../../index.html" class="site-logo" title="На главную">
         <div class="site-logo__icon" aria-hidden="true">
@@ -79,24 +79,22 @@
     <div class="container">
       <article class="article-wrap">
 
-        <header class="article-header" style="margin-bottom: 1.5rem;">
-          <h1 class="hero__title">Башня-болтушка — Игровые уровни</h1>
-        </header>
-
-        <div class="article-body">
-          <div class="game-nav">
+        <div class="article-body game-shell">
+          <div class="game-nav game-nav--compact">
             <div class="game-nav__links">
-              <a href="../index.html" id="navStartLink" class="game-nav__link"
-                title="Вернуться на главную страницу и сменить игрока">Главная страница</a>
-              <a href="game.html" class="game-nav__link game-nav__link--active"
-                title="Текущая игровая страница">Игра</a>
-              <a href="rating.html" id="navRatingLink" class="game-nav__link"
-                title="Перейти в таблицу рейтинга">Рейтинг</a>
+              <button type="button" class="game-nav__link game-nav__toggle" id="btnToggleSiteNav" aria-expanded="false" title="Показать или скрыть меню основного сайта">Меню сайта ▾</button>
+              <a href="../../index.html" class="game-nav__link" title="Перейти на главную страницу сайта История ML">На сайт</a>
+              <a href="../index.html" id="navStartLink" class="game-nav__link" title="Вернуться на стартовую страницу игры и сменить сложность">Главная страница</a>
+              <a href="game.html" class="game-nav__link game-nav__link--active" title="Текущая игровая страница">Игра</a>
+              <a href="rating.html" id="navRatingLink" class="game-nav__link" title="Перейти в таблицу рейтинга">Рейтинг</a>
             </div>
-            <div class="game-nav__player">Игрок: <strong id="navPlayerName">Гость</strong></div>
+            <div class="game-nav__meta">
+              <h1 class="game-hud__brand">Башня-болтушка</h1>
+              <span class="game-nav__player">Игрок: <strong id="navPlayerName">Гость</strong></span>
+            </div>
           </div>
 
-          <section class="game-hud">
+          <section class="game-hud game-hud--compact">
             <div class="game-hud__top">
               <div class="level-tabs">
                 <button type="button" class="level-tab is-active" data-level="1">1. Собери фразу</button>

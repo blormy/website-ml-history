@@ -68,6 +68,8 @@ function initLevel2Round(ctx) {
 
   function setFeedback(text, isOk) {
     feedback.textContent = text;
+    feedback.className = 'stage-feedback';
+    void feedback.offsetWidth;
     feedback.className = 'stage-feedback ' + (isOk ? 'stage-feedback--ok' : 'stage-feedback--err');
   }
 
@@ -96,8 +98,11 @@ function initLevel2Round(ctx) {
       item.el.classList.remove('anim-ring-shake');
       void item.el.offsetWidth;
       item.el.classList.add('anim-ring-shake');
+      state.active = false;
       setFeedback('Проигрыш! Кольцо «' + item.wordObj.word + '» больше предыдущего на башне.', false);
-      ctx.endLevel(false, 'Кольцо «' + item.wordObj.word + '» оказалось больше предыдущего кольца на башне.');
+      state.roundTimeoutId = setTimeout(function () {
+        ctx.endLevel(false, 'Кольцо «' + item.wordObj.word + '» оказалось больше предыдущего кольца на башне.');
+      }, 3000);
       return;
     }
 
@@ -124,14 +129,14 @@ function initLevel2Round(ctx) {
         setFeedback('Все башни 2-го уровня собраны!', true);
         state.roundTimeoutId = setTimeout(function () {
           ctx.endLevel(true, 'Вы собрали все башни из падающих колец.');
-        }, 900);
+        }, 3000);
       } else {
         setFeedback('Раунд завершён! Следующее правило...', true);
         state.roundTimeoutId = setTimeout(function () {
           state.round++;
           ctx.updateHud();
           initLevel2Round(ctx);
-        }, 1000);
+        }, 3000);
       }
     }
   }

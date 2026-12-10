@@ -81,6 +81,8 @@ function initLevel1Round(ctx) {
 
   function setFeedback(text, isOk) {
     feedback.textContent = text;
+    feedback.className = 'stage-feedback';
+    void feedback.offsetWidth;
     feedback.className = 'stage-feedback ' + (isOk ? 'stage-feedback--ok' : 'stage-feedback--err');
   }
 
@@ -208,9 +210,12 @@ function initLevel1Round(ctx) {
       ringEl.classList.remove('anim-ring-shake');
       void ringEl.offsetWidth;
       ringEl.classList.add('anim-ring-shake');
+      state.active = false;
       growBtn.disabled = true;
       setFeedback('Проигрыш! Кольцо «' + word + '» шире основания башни.', false);
-      ctx.endLevel(false, 'Кольцо «' + word + '» оказалось шире основания башни.');
+      state.roundTimeoutId = setTimeout(function () {
+        ctx.endLevel(false, 'Кольцо «' + word + '» оказалось шире основания башни.');
+      }, 3000);
       return;
     }
 
@@ -218,9 +223,12 @@ function initLevel1Round(ctx) {
       ringEl.classList.remove('anim-ring-shake');
       void ringEl.offsetWidth;
       ringEl.classList.add('anim-ring-shake');
+      state.active = false;
       growBtn.disabled = true;
       setFeedback('Проигрыш! Кольцо «' + word + '» больше предыдущего.', false);
-      ctx.endLevel(false, 'Кольцо «' + word + '» оказалось больше предыдущего кольца на башне.');
+      state.roundTimeoutId = setTimeout(function () {
+        ctx.endLevel(false, 'Кольцо «' + word + '» оказалось больше предыдущего кольца на башне.');
+      }, 3000);
       return;
     }
 
@@ -251,14 +259,14 @@ function initLevel1Round(ctx) {
         setFeedback('Все фразы уровня собраны!', true);
         state.roundTimeoutId = setTimeout(function () {
           ctx.endLevel(true, 'Вы собрали все фразы 1-го уровня.');
-        }, 1100);
+        }, 3000);
       } else {
         setFeedback('Фраза собрана! Переход к следующему раунду...', true);
         state.roundTimeoutId = setTimeout(function () {
           state.round++;
           ctx.updateHud();
           initLevel1Round(ctx);
-        }, 1200);
+        }, 3000);
       }
     } else {
       updatePhraseOutput(false);
@@ -299,7 +307,10 @@ function initLevel1Round(ctx) {
   var rows = Math.ceil(poolItems.length / cols);
   var colorOffset = Math.floor(Math.random() * RING_COLOR_CLASSES.length);
   var poolW = pool.clientWidth || 420;
-  var rowStep = Math.floor(240 / Math.max(rows, 1));
+  var poolH = pool.clientHeight || 220;
+  var ringH = 34;
+  var usableH = Math.max(140, poolH - 18);
+  var rowStep = Math.min(76, Math.floor(usableH / Math.max(rows, 1)));
 
   poolItems.forEach(function (word, idx) {
     var ring = document.createElement('div');
@@ -320,7 +331,9 @@ function initLevel1Round(ctx) {
       ? (12 + Math.floor(Math.random() * 18))
       : (halfW + 6 + Math.floor(Math.random() * 16));
     leftPx = Math.max(8, Math.min(leftPx, poolW - initW - 10));
-    var topPx = row * rowStep + 10 + Math.floor(Math.random() * 8);
+    var maxTop = Math.max(8, poolH - ringH - 8);
+    var jitterY = rowStep > ringH + 8 ? Math.floor(Math.random() * Math.min(8, rowStep - ringH - 4)) : 0;
+    var topPx = Math.min(maxTop, row * rowStep + 8 + jitterY);
 
     ring.style.left = leftPx + 'px';
     ring.style.top = topPx + 'px';
